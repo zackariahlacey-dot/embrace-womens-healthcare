@@ -5,12 +5,12 @@ import { ArrowLeft, Mail } from "lucide-react";
 export const metadata: Metadata = {
   title: "Newsletters",
   description:
-    "Newsletters from Bethany Cook at Embrace Women's Healthcare — practical, grounded reading on midlife transition, hormone health, and women's wellness in Vermont.",
+    "Newsletters from Bethany Cook at Embrace Women's Healthcare: practical, grounded reading on midlife transition, hormone health, and women's wellness in Vermont.",
 };
 
 export default function NewslettersPage() {
   return (
-    <section className="bg-[#FAF8F5] px-4 pt-32 pb-20 sm:px-6 sm:pt-36 lg:px-8 lg:pb-28 border-t border-[#1F2E4C]/5">
+    <section className="bg-[#FAF8F5] px-4 pt-52 pb-20 sm:px-6 sm:pt-48 lg:pt-40 lg:px-8 lg:pb-28 border-t border-[#1F2E4C]/5">
       <div className="mx-auto max-w-3xl">
         <div className="mb-10">
           <Link
@@ -43,23 +43,23 @@ export default function NewslettersPage() {
 
           <div className="space-y-6 text-sm sm:text-base text-[#3D4A66] leading-relaxed font-sans">
             <p>
-              Over the past several years, my wife and I have traveled across the United States, learning how people experience healthcare in different communities, all while dreaming of making a home in Vermont. Its strong sense of community, commitment to local farming, and extraordinary natural beauty made it feel like the perfect place. After more than 20 years as healthcare providers — and as patients ourselves at times — we have seen the healthcare system from both sides. That perspective inspired us to create Embrace Women&apos;s Healthcare: a practice designed to offer thoughtful, affordable care and expand access for women in every stage of life.
+              Over the past several years, my wife and I have traveled across the United States, learning how people experience healthcare in different communities, all while dreaming of making a home in Vermont. Its strong sense of community, commitment to local farming, and extraordinary natural beauty made it feel like the perfect place. After more than 20 years as healthcare providers, and as patients ourselves at times, we have seen the healthcare system from both sides. That perspective inspired us to create Embrace Women&apos;s Healthcare: a practice designed to offer thoughtful, affordable care and expand access for women in every stage of life.
             </p>
 
             <p>
-              According to the Vermont Department of Health, about 30% of working-age residents are underinsured. Our mission is to help close that gap by offering monthly in-person group education at The Wellness Collective, along with convenient telehealth visits. Women lead full, demanding lives, and making time for your health — and understanding your body — should feel supported, not stressful.
+              According to the Vermont Department of Health, about 30% of working-age residents are underinsured. Our mission is to help close that gap by offering in-person visits at our Colchester clinic, along with convenient telehealth visits. Women lead full, demanding lives, and making time for your health, and understanding your body, should feel supported, not stressful.
             </p>
 
             <p>
-              Affordable cash pay prices. We combine the latest in evidence-based medicine with innovative therapies to support menopause care in a comprehensive, personalized way. Our goal is to help you feel your best with solutions that align with your lifestyle and priorities. Because every woman&apos;s journey is unique, your care plan should be too. Together, we&apos;ll create a personalized roadmap to support your vitality, confidence, and well-being for the years ahead. With trusted expertise and ongoing support, we&apos;ll be here every step of the way — offering guidance, thoughtful adjustments, and compassionate care to help you thrive through this transformative season of life.
+              Affordable cash pay prices. We combine the latest in evidence-based medicine with innovative therapies to support menopause care in a comprehensive, personalized way. Our goal is to help you feel your best with solutions that align with your lifestyle and priorities. Because every woman&apos;s journey is unique, your care plan should be too. Together, we&apos;ll create a personalized roadmap to support your vitality, confidence, and well-being for the years ahead. With trusted expertise and ongoing support, we&apos;ll be here every step of the way, offering guidance, thoughtful adjustments, and compassionate care to help you thrive through this transformative season of life.
             </p>
 
             <p>
-              We understand this transition deeply — both professionally and personally. In our own home, we are navigating menopause in real time, and we know how disruptive it can feel. Brain fog, fatigue, night sweats, hot flashes, hair loss, low libido, and anxiety can affect every part of daily life. You are not imagining it, and you do not have to manage it alone. The World Health Organization estimates that by 2030, 1.2 billion women worldwide will be in menopause, with 47 million more entering this stage each year.
+              We understand this transition deeply, both professionally and personally. In our own home, we are navigating menopause in real time, and we know how disruptive it can feel. Brain fog, fatigue, night sweats, hot flashes, hair loss, low libido, and anxiety can affect every part of daily life. You are not imagining it, and you do not have to manage it alone. The World Health Organization estimates that by 2030, 1.2 billion women worldwide will be in menopause, with 47 million more entering this stage each year.
             </p>
 
             <p>
-              Our vision is to build a community where women feel safe, supported, and truly understood. Here, you can know you are not alone. Together, we can strengthen health and well-being through a wellness model that meets you where you are — and helps you move forward with confidence. Please join us at our monthly gatherings at The Wellness Collective.
+              Our vision is to build a community where women feel safe, supported, and truly understood. Here, you can know you are not alone. Together, we can strengthen health and well-being through a wellness model that meets you where you are and helps you move forward with confidence.
             </p>
           </div>
 
@@ -69,7 +69,7 @@ export default function NewslettersPage() {
               Let&apos;s embrace your strength, balance, and renewal.
             </p>
             <p className="mt-2 text-sm tracking-wide text-[#1F2E4C] font-sans">
-              — Bethany
+              Bethany
             </p>
           </div>
         </article>

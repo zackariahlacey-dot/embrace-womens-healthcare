@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function ClinicalFocusAreasPage() {
   return (
-    <section className="bg-[#FAF8F5] px-4 pt-32 pb-20 sm:px-6 sm:pt-36 lg:px-8 lg:pb-28 border-t border-[#1F2E4C]/5">
+    <section className="bg-[#FAF8F5] px-4 pt-52 pb-20 sm:px-6 sm:pt-48 lg:pt-40 lg:px-8 lg:pb-28 border-t border-[#1F2E4C]/5">
       <div className="mx-auto max-w-5xl">
         <div className="mb-12">
           <Link
@@ -38,7 +38,7 @@ export default function ClinicalFocusAreasPage() {
             <article
               key={area.slug}
               id={area.slug}
-              className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-start scroll-mt-32"
+              className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-start scroll-mt-44"
             >
               <div
                 className={`md:col-span-5 ${idx % 2 === 1 ? "md:order-2" : ""}`}

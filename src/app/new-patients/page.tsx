@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function NewPatientsPage() {
   return (
-    <section className="bg-[#FAF8F5] px-4 pt-32 pb-20 sm:px-6 sm:pt-36 lg:px-8 lg:pb-28 border-t border-[#1F2E4C]/5">
+    <section className="bg-[#FAF8F5] px-4 pt-52 pb-20 sm:px-6 sm:pt-48 lg:pt-40 lg:px-8 lg:pb-28 border-t border-[#1F2E4C]/5">
       <div className="mx-auto max-w-4xl">
         {/* Header */}
         <div className="text-center mb-12">
@@ -20,7 +20,7 @@ export default function NewPatientsPage() {
             New Patients
           </h1>
           <p className="mt-3 text-sm sm:text-base text-[#3D4A66] font-sans tracking-wide max-w-2xl mx-auto leading-relaxed">
-            Two easy ways to schedule your first appointment — call us directly, or fill out our secure HIPAA-compliant appointment request form below.
+            Two easy ways to schedule your first appointment: call us directly, or fill out our secure HIPAA-compliant appointment request form below.
           </p>
         </div>
 
@@ -89,13 +89,13 @@ export default function NewPatientsPage() {
               What happens after you&apos;re scheduled
             </p>
             <p className="text-xs sm:text-sm text-[#1F2E4C] leading-relaxed">
-              Once your first appointment is scheduled, you&apos;ll receive information on how to access our patient portal — that&apos;s where you&apos;ll schedule all future visits, message our team, and view your records.
+              Once your first appointment is scheduled, you&apos;ll receive information on how to access our patient portal. That&apos;s where you&apos;ll schedule all future visits, message our team, and view your records.
             </p>
           </div>
         </div>
 
         {/* JotForm */}
-        <div id="request-form" className="rounded-[2rem] border border-[#1F2E4C]/10 bg-white p-4 md:p-6 shadow-sm scroll-mt-24">
+        <div id="request-form" className="rounded-[2rem] border border-[#1F2E4C]/10 bg-white p-4 md:p-6 shadow-sm scroll-mt-44">
           <div className="mb-4 px-2 md:px-3">
             <h2 className="font-serif italic text-2xl sm:text-3xl text-[#1F2E4C] mb-2">
               Appointment Request Form
@@ -109,16 +109,16 @@ export default function NewPatientsPage() {
           </div>
         </div>
 
-        {/* Bottom: link to fee schedule */}
+        {/* Bottom: link to Self-Pay Rates */}
         <div className="mt-12 text-center">
           <p className="text-sm text-[#3D4A66] mb-3">
             Curious about pricing before you book?
           </p>
           <Link
-            href="/fee-schedule"
+            href="/self-pay-rates"
             className="inline-flex items-center gap-2 rounded-full border border-[#1F2E4C] text-[#1F2E4C] px-6 py-3 text-xs font-semibold uppercase tracking-wider transition-all duration-300 hover:bg-[#1F2E4C]/5"
           >
-            View our fee schedule
+            View our Self-Pay Rates
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>

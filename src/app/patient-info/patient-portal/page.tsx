@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function PatientPortalPage() {
   return (
-    <section className="bg-[#FAF8F5] px-4 pt-32 pb-20 sm:px-6 sm:pt-36 lg:px-8 lg:pb-28 border-t border-[#1F2E4C]/5">
+    <section className="bg-[#FAF8F5] px-4 pt-52 pb-20 sm:px-6 sm:pt-48 lg:pt-40 lg:px-8 lg:pb-28 border-t border-[#1F2E4C]/5">
       <div className="mx-auto max-w-3xl">
         <div className="text-center mb-10">
           <h1 className="font-serif italic text-3xl sm:text-4xl md:text-5xl text-[#1F2E4C] mb-4">
@@ -60,7 +60,7 @@ export default function PatientPortalPage() {
               </a>
             </div>
             <p className="text-xs text-[#3D4A66]/80 leading-relaxed mt-3">
-              Search &ldquo;athenaPatient&rdquo; — sign in with the same email and password you use for the portal.
+              Search &ldquo;athenaPatient&rdquo; and sign in with the same email and password you use for the portal.
             </p>
           </div>
         </div>

@@ -11,9 +11,13 @@ interface BulletService {
   text?: string;
   flag?: string;
   flagAlt?: string;
+  /** Optional detail page for this service */
+  href?: string;
 }
 
 const bulletServices: BulletService[] = [
+  { text: "Annual Wellness Exams (clinic visits only)", href: "/services/annual-exams" },
+  { text: "Telehealth or In-Person Visits" },
   { text: "Menopause Hormone Therapy and symptom management" },
   { text: "Family Planning" },
   { text: "Primary Care Coordination" },
@@ -26,7 +30,7 @@ const bulletServices: BulletService[] = [
   { text: "Treatment of acute infections including UTI and vaginal infections" },
   {
     flag: "/lgbtqia-friendly-womens-health-practice.png",
-    flagAlt: "Pride flag — LGBTQIA+ friendly practice",
+    flagAlt: "Pride flag, LGBTQIA+ friendly practice",
     text: "Safe space",
   },
 ];
@@ -35,7 +39,7 @@ export default function Services() {
   return (
     <section
       id="services"
-      className="bg-[#EAE5D9] px-4 pt-32 pb-20 sm:px-6 sm:pt-36 lg:px-8 lg:pb-28 scroll-mt-20 border-t border-[#1F2E4C]/15"
+      className="bg-[#EAE5D9] px-4 pt-52 pb-20 sm:px-6 sm:pt-48 lg:pt-40 lg:px-8 lg:pb-28 scroll-mt-20 border-t border-[#1F2E4C]/15"
     >
       <motion.div
         className="mx-auto max-w-6xl"
@@ -77,7 +81,17 @@ export default function Services() {
                     <Check className="w-3.5 h-3.5" strokeWidth={2.5} />
                   </span>
                   <span className="inline-flex items-center gap-2 flex-wrap">
-                    {bullet.text && <span>{bullet.text}</span>}
+                    {bullet.text &&
+                      (bullet.href ? (
+                        <Link
+                          href={bullet.href}
+                          className="underline decoration-[#3AA5A0]/50 underline-offset-4 hover:text-[#1F2E4C] hover:decoration-[#3AA5A0] transition-colors"
+                        >
+                          {bullet.text}
+                        </Link>
+                      ) : (
+                        <span>{bullet.text}</span>
+                      ))}
                     {bullet.flag && (
                       <Image
                         src={bullet.flag}
@@ -97,7 +111,7 @@ export default function Services() {
             <div className="relative w-full max-w-[360px] aspect-[4/5] overflow-hidden rounded-2xl border-4 border-[#FAF8F5] shadow-lg bg-white group">
               <Image
                 src="/womens-wellness-outdoor-yoga-vermont.jpg"
-                alt="Woman relaxing outdoors in a beautiful yoga stretch pose, with fruits and water bottle in the background"
+                alt="Group of women laughing and sitting close together on outdoor steps"
                 fill
                 sizes="(max-width: 640px) 100vw, 20rem"
                 className="object-cover transition-transform duration-500 group-hover:scale-102"
@@ -106,7 +120,7 @@ export default function Services() {
           </div>
         </div>
 
-        {/* Clinical Focus Areas — link out to dedicated page */}
+        {/* Clinical Focus Areas: link out to dedicated page */}
         <div className="text-center mb-10">
           <h3 className="font-serif italic text-2xl md:text-3xl text-[#1F2E4C] mb-2">
             Clinical Focus Areas

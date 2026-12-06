@@ -21,7 +21,7 @@ export const clinicalFocusAreas: ClinicalFocusArea[] = [
     image: "/womens-hormone-therapy-community-support-vermont.jpg",
     headline: "Feeling unlike yourself? Fatigue, mood swings, or night sweats?",
     solution:
-      "We provide personalized Hormone Replacement Therapy (HRT) and wellness planning for perimenopause and menopause—helping you regain your energy and sense of balance.",
+      "We provide personalized Hormone Replacement Therapy (HRT) and wellness planning for perimenopause and menopause, helping you regain your energy and sense of balance.",
     details: [
       {
         label: "Why it helps",
@@ -69,7 +69,7 @@ export const clinicalFocusAreas: ClinicalFocusArea[] = [
     details: [
       {
         label: "Why it helps",
-        text: "Food is the foundational building block for your hormone production and metabolic health—helping you optimize your hormones and vitality.",
+        text: "Food is the foundational building block for your hormone production and metabolic health, helping you optimize your hormones and vitality.",
       },
       {
         label: "What it improves",
@@ -109,11 +109,11 @@ export const clinicalFocusAreas: ClinicalFocusArea[] = [
     image: "/pmos-pcos-womens-health-vermont.jpg",
     headline: "Polyendocrine Metabolic Ovarian Syndrome",
     solution:
-      "PMOS is a complex, systemic hormonal disorder that affects approximately 1 in 8 women globally. The name change from PCOS to PMOS reflects a more accurate understanding of the condition — it affects multiple hormone systems and metabolic processes, not just the ovaries.",
+      "PMOS is a complex, systemic hormonal disorder that affects approximately 1 in 8 women globally. The name change from PCOS to PMOS reflects a more accurate understanding of the condition. It affects multiple hormone systems and metabolic processes, not just the ovaries.",
     details: [
       {
         label: "Polyendocrine",
-        text: "Multiple hormone systems are involved — not just reproductive hormones, but also insulin and androgens.",
+        text: "Multiple hormone systems are involved, not just reproductive hormones, but also insulin and androgens.",
       },
       {
         label: "Metabolic",
@@ -125,7 +125,7 @@ export const clinicalFocusAreas: ClinicalFocusArea[] = [
       },
       {
         label: "How we help",
-        text: "We take the time to evaluate the full hormonal and metabolic picture, then build a personalized plan that addresses the root drivers — not just the symptoms.",
+        text: "We take the time to evaluate the full hormonal and metabolic picture, then build a personalized plan that addresses the root drivers, not just the symptoms.",
       },
     ],
   },
@@ -135,7 +135,7 @@ export const clinicalFocusAreas: ClinicalFocusArea[] = [
     image: "/endometriosis-womens-health-vermont.png",
     headline: "Chronic, inflammatory tissue growth outside the uterus",
     solution:
-      "Endometriosis is a chronic, inflammatory condition where tissue similar to the lining of the uterus grows outside of it — typically on pelvic organs like the ovaries and fallopian tubes — causing pain, inflammation, and scar tissue.",
+      "Endometriosis is a chronic, inflammatory condition where tissue similar to the lining of the uterus grows outside of it (typically on pelvic organs like the ovaries and fallopian tubes), causing pain, inflammation, and scar tissue.",
     details: [
       {
         label: "How it behaves",
@@ -147,7 +147,7 @@ export const clinicalFocusAreas: ClinicalFocusArea[] = [
       },
       {
         label: "How we help",
-        text: "We listen first — too many women have been dismissed about their pain. From there we work on symptom relief, hormone strategy, and coordination with specialists when needed.",
+        text: "We listen first. Too many women have been dismissed about their pain. From there we work on symptom relief, hormone strategy, and coordination with specialists when needed.",
       },
     ],
   },

@@ -2,72 +2,35 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Phone, MapPin, Globe, CalendarClock, Clock, Users, ArrowUpRight } from "lucide-react";
-import { CLASS_SIGNUP_URL, LAUNCH_DATE, SCHEDULING_OPENS } from "@/lib/constants";
+import { Phone, MapPin, Globe, CalendarClock, Clock } from "lucide-react";
+import { CLINIC_ADDRESS, CLINIC_MAPS_URL, IN_PERSON_START, OFFICE_HOURS } from "@/lib/constants";
 import { JotFormEmbed } from "@/components/JotFormEmbed";
-
-const providerHours = [
-  { day: "Tuesday", hours: "7:30 am – 7:00 pm" },
-  { day: "Thursday", hours: "3:00 pm – 7:00 pm" },
-  { day: "Friday", hours: "7:30 am – 7:00 pm" },
-  { day: "Saturday", hours: "7:30 am – 12:00 pm" },
-];
 
 export function ContactForm() {
   return (
     <section
       id="contact"
-      className="bg-[#EAE5D9] px-4 pt-32 pb-20 sm:px-6 sm:pt-36 lg:px-8 lg:pb-28 scroll-mt-24 border-t border-[#1F2E4C]/15"
+      className="bg-[#EAE5D9] px-4 pt-52 pb-20 sm:px-6 sm:pt-48 lg:pt-40 lg:px-8 lg:pb-28 scroll-mt-24 border-t border-[#1F2E4C]/15"
     >
       <div className="mx-auto max-w-6xl">
-        {/* New Patients Announcement Banner */}
+        {/* In-person launch announcement */}
         <motion.div
-          className="mb-8 rounded-2xl border border-[#3AA5A0]/30 bg-[#3AA5A0]/10 px-6 py-5 text-center shadow-sm sm:mb-10 sm:px-8 sm:py-6"
+          className="mb-12 rounded-2xl border border-[#3AA5A0]/30 bg-[#3AA5A0]/10 px-6 py-5 text-center shadow-sm sm:px-8 sm:py-6"
           initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
           <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#3AA5A0]">
-            Now Welcoming New Patients
+            Now Booking In-Person Visits
           </p>
           <p className="mt-2 font-serif italic text-xl sm:text-2xl md:text-3xl text-[#1F2E4C]">
-            Bethany starts seeing new patients on {LAUNCH_DATE}
+            In-person visits start {IN_PERSON_START} at our new Colchester clinic
           </p>
           <p className="mt-2 text-xs sm:text-sm text-[#3D4A66]">
-            Scheduling opens {SCHEDULING_OPENS}
+            Telehealth also available with evening hours until 7:00 PM
           </p>
         </motion.div>
-
-        {/* Wellness Collective class signup */}
-        <motion.a
-          href={CLASS_SIGNUP_URL}
-          target="_blank"
-          rel="noreferrer"
-          className="group mb-12 flex items-center justify-between gap-4 rounded-2xl border border-[#1F2E4C]/10 bg-[#FAF8F5] px-5 py-4 sm:px-6 sm:py-5 shadow-sm transition-all duration-300 hover:shadow-md hover:-translate-y-0.5"
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4 }}
-        >
-          <div className="flex items-center gap-4">
-            <div className="flex shrink-0 w-11 h-11 rounded-full bg-[#EAE5D9] border border-[#1F2E4C]/10 items-center justify-center text-[#3AA5A0]">
-              <Users className="w-5 h-5" aria-hidden />
-            </div>
-            <div className="text-left">
-              <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#3AA5A0]">
-                The Wellness Collective
-              </p>
-              <p className="mt-1 font-serif italic text-lg sm:text-xl text-[#1F2E4C]">
-                Sign up for a class
-              </p>
-              <p className="mt-1 text-xs sm:text-sm text-[#3D4A66]">
-                Classes are held once a month on Saturdays.
-              </p>
-            </div>
-          </div>
-          <ArrowUpRight className="w-5 h-5 text-[#1F2E4C] group-hover:text-[#3AA5A0] transition-colors" aria-hidden />
-        </motion.a>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
 
@@ -114,10 +77,10 @@ export function ContactForm() {
                     Appointments
                   </p>
                   <p className="text-sm font-semibold text-[#1F2E4C]">
-                    Telehealth available
+                    In-person and telehealth
                   </p>
                   <p className="text-xs text-[#3D4A66] leading-snug mt-0.5">
-                    Scheduling opens {SCHEDULING_OPENS}
+                    In-person visits on Thursdays, starting {IN_PERSON_START}
                   </p>
                 </div>
               </div>
@@ -129,13 +92,16 @@ export function ContactForm() {
                 </div>
                 <div className="flex-1">
                   <p className="text-xs font-semibold text-[#3AA5A0] uppercase tracking-wider mb-1.5">
-                    Provider Hours (Bethany, NP)
+                    Office Hours
                   </p>
-                  <ul className="space-y-1">
-                    {providerHours.map((row) => (
-                      <li key={row.day} className="flex items-baseline justify-between gap-3 text-xs sm:text-sm text-[#3D4A66]">
-                        <span className="font-semibold text-[#1F2E4C]">{row.day}</span>
-                        <span>{row.hours}</span>
+                  <ul className="space-y-2">
+                    {OFFICE_HOURS.map((row) => (
+                      <li key={row.day} className="text-xs sm:text-sm text-[#3D4A66]">
+                        <div className="flex items-baseline justify-between gap-3">
+                          <span className="font-semibold text-[#1F2E4C]">{row.day}</span>
+                          <span className="tabular-nums">{row.hours}</span>
+                        </div>
+                        <p className="text-[11px] sm:text-xs text-[#3D4A66]/80">{row.mode}</p>
                       </li>
                     ))}
                   </ul>
@@ -167,10 +133,18 @@ export function ContactForm() {
                 </div>
                 <div>
                   <p className="text-xs font-semibold text-[#3AA5A0] uppercase tracking-wider">
-                    The Wellness Collective
+                    Clinic Address
                   </p>
-                  <p className="text-xs text-[#3D4A66] leading-snug">
-                    875 Roosevelt Hwy Suite 120, Colchester, VT 05446
+                  <a
+                    href={CLINIC_MAPS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm font-semibold text-[#1F2E4C] leading-snug hover:text-[#3AA5A0] transition-colors"
+                  >
+                    {CLINIC_ADDRESS}
+                  </a>
+                  <p className="text-xs text-[#3D4A66] leading-snug mt-0.5">
+                    In-person visits on Thursdays
                   </p>
                 </div>
               </div>
@@ -191,7 +165,7 @@ export function ContactForm() {
                   Send us a message
                 </h3>
                 <p className="text-xs sm:text-sm text-[#3D4A66] leading-relaxed">
-                  This form is HIPAA-compliant — your information is encrypted and delivered securely to our team.
+                  This form is HIPAA-compliant. Your information is encrypted and delivered securely to our team.
                 </p>
               </div>
               <div className="overflow-hidden rounded-2xl bg-white">
@@ -203,7 +177,7 @@ export function ContactForm() {
                   A Note on Privacy
                 </p>
                 <p className="text-xs sm:text-sm text-[#3D4A66] leading-relaxed">
-                  For anything sensitive, please use the secure form above or the patient portal — avoid sending protected health information (PHI) by regular email or voicemail.
+                  For anything sensitive, please use the secure form above or the patient portal. Avoid sending protected health information (PHI) by regular email or voicemail.
                 </p>
                 <div className="mt-3">
                   <Link

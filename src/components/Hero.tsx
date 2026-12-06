@@ -3,8 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, LogIn, UserPlus } from "lucide-react";
-import { PATIENT_PORTAL_URL } from "@/lib/constants";
+import { ArrowRight, LogIn, MapPin, UserPlus, Video } from "lucide-react";
+import { CLINIC_STREET, PATIENT_PORTAL_URL } from "@/lib/constants";
 
 const fadeUp = {
   initial: { opacity: 0, y: 18 },
@@ -13,7 +13,7 @@ const fadeUp = {
 
 export function Hero() {
   return (
-    <section className="relative w-full pt-28 pb-16 px-4 md:pt-36 md:pb-24 bg-[#EAE5D9]">
+    <section className="relative w-full pt-48 pb-16 px-4 sm:pt-44 lg:pt-40 md:pb-24 bg-[#EAE5D9]">
       <div className="mx-auto max-w-6xl">
         {/* Logo title */}
         <div className="text-center mb-12 md:mb-16 flex flex-col items-center">
@@ -57,7 +57,7 @@ export function Hero() {
             <div className="relative w-full max-w-[360px] aspect-[4/5] overflow-hidden rounded-2xl border-4 border-[#FAF8F5] shadow-[0_15px_40px_-10px_rgba(74,67,53,0.25)] bg-white group">
               <Image
                 src="/bethany-cook-nurse-practitioner-vermont.jpg"
-                alt="Bethany Cook — Women's Health Nurse Practitioner & Certified Nurse Midwife"
+                alt="Bethany Cook, Women's Health Nurse Practitioner and Certified Nurse Midwife"
                 fill
                 priority
                 sizes="(max-width: 768px) 100vw, 24rem"
@@ -99,22 +99,50 @@ export function Hero() {
               transition={{ duration: 0.6 }}
               className="font-serif italic text-2xl sm:text-3xl md:text-4xl text-[#1F2E4C] mb-4 leading-tight"
             >
-              Thoughtful, personalized care for women in Vermont.
+              Thoughtful, personalized women&apos;s healthcare built for real life in Vermont.
             </motion.h2>
-            <motion.p
-              variants={fadeUp}
-              transition={{ duration: 0.6 }}
-              className="text-sm sm:text-base text-[#3D4A66] leading-relaxed font-sans mb-5"
-            >
-              With over 20 years as a Women&apos;s Health Nurse Practitioner and Certified Nurse Midwife, I built Embrace Women&apos;s Healthcare to offer the kind of care I&apos;d want for the women in my own life — unrushed, judgment-free, and grounded in evidence.
-            </motion.p>
             <motion.p
               variants={fadeUp}
               transition={{ duration: 0.6 }}
               className="text-sm sm:text-base text-[#3D4A66] leading-relaxed font-sans mb-6"
             >
-              I focus on midlife transition, hormone therapy, sexual wellness, and the everyday women&apos;s-health concerns that deserve more time than a 15-minute slot allows.
+              Whether you&apos;re balancing a packed schedule, living miles from the nearest clinic, or avoiding a snowy drive, our hybrid practice pairs Thursday in-clinic visits with flexible, extended telehealth hours.
             </motion.p>
+
+            {/* At-a-glance: clinic space + after-hours telehealth */}
+            <motion.ul
+              variants={fadeUp}
+              transition={{ duration: 0.6 }}
+              className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6 text-left"
+            >
+              <li className="flex items-start gap-3 rounded-2xl border border-[#1F2E4C]/10 bg-[#FAF8F5]/80 px-4 py-3 shadow-sm">
+                <span className="flex shrink-0 w-9 h-9 rounded-full bg-white border border-[#1F2E4C]/10 items-center justify-center text-[#3AA5A0]">
+                  <MapPin className="w-4 h-4" aria-hidden />
+                </span>
+                <span>
+                  <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#1F2E4C]">
+                    In-Person on Thursdays
+                  </span>
+                  <span className="block text-xs text-[#3D4A66] leading-snug mt-0.5">
+                    {CLINIC_STREET}, Colchester
+                  </span>
+                </span>
+              </li>
+              <li className="flex items-start gap-3 rounded-2xl border border-[#1F2E4C]/10 bg-[#FAF8F5]/80 px-4 py-3 shadow-sm">
+                <span className="flex shrink-0 w-9 h-9 rounded-full bg-white border border-[#1F2E4C]/10 items-center justify-center text-[#3AA5A0]">
+                  <Video className="w-4 h-4" aria-hidden />
+                </span>
+                <span>
+                  <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#1F2E4C]">
+                    Telehealth
+                  </span>
+                  <span className="block text-xs text-[#3D4A66] leading-snug mt-0.5">
+                    Evening hours until 7:00 PM
+                  </span>
+                </span>
+              </li>
+            </motion.ul>
+
             <motion.p
               variants={fadeUp}
               transition={{ duration: 0.6 }}
@@ -122,7 +150,7 @@ export function Hero() {
             >
               Let&apos;s embrace your strength, balance, and renewal.
               <span className="block mt-1 text-[#1F2E4C] not-italic font-sans text-sm tracking-wide">
-                — Bethany
+                Bethany
               </span>
             </motion.p>
 

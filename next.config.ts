@@ -57,11 +57,18 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Renamed pages: keep old links and search results working.
+      { source: "/sliding-scale", destination: "/self-pay-rates", permanent: true },
+      { source: "/fee-schedule", destination: "/self-pay-rates", permanent: true },
+      { source: "/how-it-works", destination: "/your-care-experience", permanent: true },
       {
-        source: "/sliding-scale",
-        destination: "/fee-schedule",
+        source: "/patient-info/videos",
+        destination: "/patient-info/speaking-events-and-media",
         permanent: true,
       },
+      // Removed pages.
+      { source: "/patient-info/wellness-collective", destination: "/patient-info", permanent: true },
+      { source: "/patient-info/forms", destination: "/patient-info", permanent: true },
     ];
   },
   async headers() {

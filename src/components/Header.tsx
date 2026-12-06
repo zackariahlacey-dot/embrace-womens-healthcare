@@ -3,10 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Phone, ChevronDown, Sparkles, Menu, X, LogIn } from "lucide-react";
-import { BOOK_NEW_PATIENT_URL, LAUNCH_DATE, LAUNCH_DATE_SHORT, PATIENT_PORTAL_URL } from "@/lib/constants";
+import { Phone, ChevronDown, ArrowRight, Menu, X, LogIn } from "lucide-react";
+import { BOOK_NEW_PATIENT_URL, CLINIC_ADDRESS, IN_PERSON_START, PATIENT_PORTAL_URL } from "@/lib/constants";
+import { SPEAKING_EVENTS_PATH } from "@/lib/speaking-events";
 
 const newPatientButtonClass =
   "inline-flex items-center justify-center rounded-full bg-[#1F2E4C] px-3.5 py-2.5 text-[11px] sm:text-xs font-semibold text-[#FAF8F5] shadow-sm transition-all duration-300 hover:bg-[#3D4A66] hover:shadow-md border border-[#1F2E4C]/10 whitespace-nowrap";
@@ -18,7 +19,7 @@ const contactButtonClass =
   "inline-flex items-center justify-center rounded-full border border-[#1F2E4C]/25 px-3.5 py-2.5 text-[11px] sm:text-xs font-semibold text-[#1F2E4C] transition-all duration-300 hover:bg-[#1F2E4C]/5 hover:border-[#1F2E4C]/50 whitespace-nowrap";
 
 const navLinkBase =
-  "relative text-xs font-medium uppercase tracking-wider transition-colors cursor-pointer sm:text-sm";
+  "relative text-xs font-medium uppercase tracking-wider whitespace-nowrap transition-colors cursor-pointer xl:text-sm";
 
 function navLinkClass(isActive: boolean) {
   return `${navLinkBase} ${isActive ? "text-[#3AA5A0]" : "text-[#1F2E4C] hover:text-[#3AA5A0]"}`;
@@ -36,19 +37,17 @@ function ActiveUnderline({ show }: { show: boolean }) {
 }
 
 const patientInfoLinks = [
-  { href: "/patient-info/wellness-collective", label: "The Wellness Collective" },
-  { href: "/patient-info/forms", label: "Forms" },
   { href: "/patient-info/patient-resources", label: "Patient Resources" },
   { href: "/patient-info/newsletters", label: "Newsletters" },
-  { href: "/patient-info/videos", label: "Videos" },
+  { href: SPEAKING_EVENTS_PATH, label: "Speaking Events and Media" },
   { href: "/patient-info/patient-portal", label: "Patient Portal" },
 ];
 
 const primaryNavLinks = [
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
-  { href: "/how-it-works", label: "How It Works" },
-  { href: "/fee-schedule", label: "Fee Schedule" },
+  { href: "/your-care-experience", label: "Your Care Experience" },
+  { href: "/self-pay-rates", label: "Self-Pay Rates" },
 ];
 
 export function Header() {
@@ -60,30 +59,49 @@ export function Header() {
 
   const closeMobileMenu = () => setIsMobileMenuOpen(false);
 
+  // On phones the full announcement is several lines tall. Once the visitor
+  // scrolls, collapse it to the headline so the fixed header stays compact.
+  const [isScrolled, setIsScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 48);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
     <header className="fixed top-0 left-0 right-0 z-[100]">
-      {/* Slim top utility bar — phone + announcement */}
+      {/* Announcement bar: in-person launch, phone, Book Now */}
       <div className="bg-[#1F2E4C] text-[#FAF8F5] border-b border-[#EAE5D9]/10">
-        <div className="mx-auto max-w-7xl px-4 py-1.5 sm:px-6 sm:py-2 md:px-8 flex items-center justify-between gap-3">
-          {/* Phone — left */}
+        <div className="mx-auto max-w-7xl px-4 py-2 sm:px-6 md:px-8 flex flex-wrap items-center justify-between gap-x-5 gap-y-1.5 lg:flex-nowrap">
+          <p className="order-1 w-full text-center text-[11px] sm:text-xs lg:text-[13px] font-bold leading-snug lg:order-2 lg:w-auto lg:flex-1">
+            <span className="text-[#8EDDD8]">
+              Now Booking In-Person Visits Starting {IN_PERSON_START}!
+            </span>
+            <span className={isScrolled ? "hidden md:inline" : "inline"}>
+              {" "}
+              Join us at our new clinic: {CLINIC_ADDRESS}. Telehealth also available with evening hours until 7:00 PM.
+            </span>
+          </p>
+
           <a
             href="tel:8027359779"
-            className="flex items-center gap-1.5 text-[10px] sm:text-xs hover:text-white transition-colors"
+            className="order-2 flex shrink-0 items-center gap-1.5 text-[11px] sm:text-xs hover:text-white transition-colors lg:order-1"
             aria-label="Call 802-735-9779"
           >
             <Phone className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-            <span className="font-medium tracking-wide">802-735-9779</span>
+            <span className="font-semibold tracking-wide">802-735-9779</span>
           </a>
 
-          {/* Announcement — right */}
-          <span className="hidden md:inline-flex items-center gap-1.5 rounded-full bg-[#FAF8F5] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#1F2E4C] shadow-sm ring-1 ring-[#3AA5A0]/25">
-            <Sparkles className="w-3.5 h-3.5 text-[#3AA5A0]" aria-hidden />
-            Now Welcoming New Patients — {LAUNCH_DATE}
-          </span>
-          <span className="md:hidden inline-flex items-center gap-1 rounded-full bg-[#FAF8F5] px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.1em] text-[#1F2E4C] shadow-sm ring-1 ring-[#3AA5A0]/25">
-            <Sparkles className="w-3 h-3 text-[#3AA5A0]" aria-hidden />
-            New Patients · {LAUNCH_DATE_SHORT}
-          </span>
+          <a
+            href={BOOK_NEW_PATIENT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="order-3 inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#FAF8F5] px-3.5 py-1 text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] text-[#1F2E4C] shadow-sm ring-1 ring-[#3AA5A0]/40 transition-colors hover:bg-white"
+          >
+            Book Now
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden />
+          </a>
         </div>
       </div>
 
@@ -107,7 +125,7 @@ export function Header() {
           </Link>
 
           <nav
-            className="hidden md:flex items-center gap-5 lg:gap-7"
+            className="hidden lg:flex items-center gap-4 xl:gap-7"
             aria-label="Main navigation"
           >
             {primaryNavLinks.map((link) => (
@@ -117,7 +135,7 @@ export function Header() {
               </Link>
             ))}
 
-            {/* Patient Info — dropdown */}
+            {/* Patient Info dropdown */}
             <div
               className="relative"
               onMouseEnter={() => setIsPatientInfoOpen(true)}
@@ -135,7 +153,7 @@ export function Header() {
                 <ActiveUnderline show={isActive("/patient-info")} />
               </Link>
               {isPatientInfoOpen && (
-                <div className="absolute top-full left-1/2 -translate-x-1/2 pt-3 w-[240px]">
+                <div className="absolute top-full left-1/2 -translate-x-1/2 pt-3 w-[260px]">
                   <div className="bg-white border border-[#1F2E4C]/10 rounded-xl shadow-lg overflow-hidden py-1">
                     {patientInfoLinks.map((item) => (
                       <Link
@@ -153,7 +171,7 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-1.5 sm:gap-2">
-            {/* Contact — hidden on smallest screens (reachable via mobile menu) */}
+            {/* Contact: hidden on smallest screens (reachable via mobile menu) */}
             <motion.div className="hidden sm:block" whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
               <Link href="/contact" className={contactButtonClass}>
                 <span className="hidden sm:inline">Contact Us</span>
@@ -161,12 +179,14 @@ export function Header() {
               </Link>
             </motion.div>
 
-            {/* Patient Portal — hidden on smallest screens (reachable via mobile menu) */}
+            {/* Patient Portal: hidden on smallest screens (reachable via mobile menu)
+                and between lg and xl, where the full nav needs the room (it is
+                still in the Patient Info dropdown there). */}
             <motion.a
               href={PATIENT_PORTAL_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className={`hidden sm:inline-flex ${portalButtonClass}`}
+              className={`hidden sm:inline-flex lg:hidden xl:inline-flex ${portalButtonClass}`}
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
             >
@@ -174,7 +194,7 @@ export function Header() {
               <span className="sm:hidden">Portal</span>
             </motion.a>
 
-            {/* Primary CTA — always visible */}
+            {/* Primary CTA: always visible */}
             <motion.a
               href={BOOK_NEW_PATIENT_URL}
               target="_blank"
@@ -187,13 +207,13 @@ export function Header() {
               <span className="sm:hidden">New Appt</span>
             </motion.a>
 
-            {/* Hamburger — mobile/tablet nav toggle */}
+            {/* Hamburger: mobile/tablet nav toggle */}
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen((open) => !open)}
               aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={isMobileMenuOpen}
-              className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#1F2E4C]/20 text-[#1F2E4C] transition-colors hover:bg-[#1F2E4C]/5 shrink-0"
+              className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#1F2E4C]/20 text-[#1F2E4C] transition-colors hover:bg-[#1F2E4C]/5 shrink-0"
             >
               {isMobileMenuOpen ? <X className="w-4.5 h-4.5" /> : <Menu className="w-4.5 h-4.5" />}
             </button>
@@ -209,9 +229,9 @@ export function Header() {
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.25, ease: "easeInOut" }}
-              className="md:hidden overflow-hidden border-t border-[#1F2E4C]/10 bg-[#FAF8F5]"
+              className="lg:hidden overflow-hidden border-t border-[#1F2E4C]/10 bg-[#FAF8F5]"
             >
-              <div className="px-4 py-4 sm:px-6 flex flex-col gap-1 max-h-[75vh] overflow-y-auto">
+              <div className="px-4 py-4 sm:px-6 flex flex-col gap-1 max-h-[62vh] overflow-y-auto">
                 {primaryNavLinks.map((link) => (
                   <Link
                     key={link.href}

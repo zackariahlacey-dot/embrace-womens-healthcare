@@ -31,7 +31,7 @@ export const metadata: Metadata = {
         url: "/api/og",
         width: 1200,
         height: 630,
-        alt: "Embrace Women's Healthcare — Empowering Women Through Compassionate, Personalized Care.",
+        alt: "Embrace Women's Healthcare: Empowering Women Through Compassionate, Personalized Care.",
       },
     ],
   },

@@ -3,15 +3,48 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Calendar, UserPlus, HeartHandshake, LogIn } from "lucide-react";
+import { ArrowRight, Calendar, Heart, MapPin, UserPlus, HeartHandshake, LogIn } from "lucide-react";
 
 import { clinicalFocusAreas } from "@/lib/clinical-focus";
-import { PATIENT_PORTAL_URL } from "@/lib/constants";
+import { specialtyServices } from "@/lib/specialty-services";
+import { CLINIC_ADDRESS, PATIENT_PORTAL_URL } from "@/lib/constants";
+
+interface SpecialtyCard {
+  key: string;
+  title: string;
+  teaser: string;
+  image: string;
+  imageAlt: string;
+  imageClass: string;
+  href: string;
+}
+
+// New services lead the grid; the clinical focus areas follow.
+const specialtyCards: SpecialtyCard[] = [
+  ...specialtyServices.map((service) => ({
+    key: service.slug,
+    title: service.title,
+    teaser: service.teaser,
+    image: service.image,
+    imageAlt: service.imageAlt,
+    imageClass: service.cardImageClass,
+    href: `/services/${service.slug}`,
+  })),
+  ...clinicalFocusAreas.map((area) => ({
+    key: area.slug,
+    title: area.title,
+    teaser: area.headline,
+    image: area.image,
+    imageAlt: area.title,
+    imageClass: "",
+    href: `/services/clinical-focus-areas#${area.slug}`,
+  })),
+];
 
 export function HomeFeatured() {
   return (
     <>
-      {/* What we offer */}
+      {/* Our Specialties */}
       <section className="bg-[#FAF8F5] px-4 pt-20 pb-16 sm:px-6 sm:pt-24 lg:px-8 lg:pb-24 border-t border-[#1F2E4C]/10">
         <div className="mx-auto max-w-6xl">
           <motion.div
@@ -22,7 +55,7 @@ export function HomeFeatured() {
             transition={{ duration: 0.5 }}
           >
             <h2 className="font-serif italic text-3xl sm:text-4xl md:text-5xl text-[#1F2E4C]">
-              What we offer
+              Our Specialties
             </h2>
             <p className="mt-3 text-sm sm:text-base text-[#3D4A66] font-sans tracking-wide max-w-2xl mx-auto">
               Focused, evidence-based care for the chapters women too often face alone
@@ -30,33 +63,34 @@ export function HomeFeatured() {
           </motion.div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {clinicalFocusAreas.map((area, i) => (
+            {specialtyCards.map((card, i) => (
               <motion.article
-                key={area.slug}
+                key={card.key}
                 className="group flex flex-col overflow-hidden rounded-2xl bg-white border border-[#1F2E4C]/10 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
                 initial={{ opacity: 0, y: 15 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.08 }}
+                transition={{ duration: 0.4, delay: (i % 3) * 0.08 }}
               >
                 <div className="relative aspect-[4/3] overflow-hidden">
                   <Image
-                    src={area.image}
-                    alt={area.title}
+                    src={card.image}
+                    alt={card.imageAlt}
                     fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className={`object-cover transition-transform duration-500 group-hover:scale-105 ${card.imageClass}`}
                   />
                 </div>
                 <div className="flex flex-1 flex-col p-5 text-left">
                   <h3 className="font-serif text-base md:text-lg font-semibold text-[#1F2E4C] mb-2 leading-snug">
-                    {area.title}
+                    {card.title}
                   </h3>
                   <p className="text-sm text-[#3D4A66] leading-relaxed font-sans mb-4 flex-1">
-                    {area.headline}
+                    {card.teaser}
                   </p>
                   <Link
-                    href={`/services/clinical-focus-areas#${area.slug}`}
+                    href={card.href}
+                    aria-label={`Learn more about ${card.title}`}
                     className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#3AA5A0] hover:text-[#1F2E4C] transition-colors"
                   >
                     Learn more
@@ -79,7 +113,7 @@ export function HomeFeatured() {
         </div>
       </section>
 
-      {/* How it works preview */}
+      {/* Flexible, Accessible Care (hybrid care preview) */}
       <section className="bg-[#EAE5D9] px-4 pt-20 pb-16 sm:px-6 sm:pt-24 lg:px-8 lg:pb-24 border-t border-[#1F2E4C]/15">
         <div className="mx-auto max-w-5xl">
           <motion.div
@@ -90,7 +124,7 @@ export function HomeFeatured() {
             transition={{ duration: 0.5 }}
           >
             <h2 className="font-serif italic text-3xl sm:text-4xl md:text-5xl text-[#1F2E4C]">
-              How it works
+              Flexible, Accessible Care
             </h2>
             <p className="mt-3 text-sm sm:text-base text-[#3D4A66] font-sans tracking-wide">
               Simplifying your journey toward supportive, accessible healthcare
@@ -119,34 +153,29 @@ export function HomeFeatured() {
             </motion.div>
 
             <motion.div
+              className="flex gap-4 bg-[#FAF8F5] rounded-2xl border border-[#1F2E4C]/10 p-6 shadow-sm"
               initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: 0.1 }}
             >
-              <Link
-                href="/patient-info/wellness-collective"
-                className="group flex gap-4 bg-[#FAF8F5] rounded-2xl border border-[#1F2E4C]/10 p-6 shadow-sm transition-all duration-300 hover:shadow-md hover:-translate-y-0.5 hover:border-[#1F2E4C]/20"
-              >
-                <div className="flex shrink-0 w-10 h-10 rounded-full bg-[#EAE5D9] border border-[#1F2E4C]/10 items-center justify-center text-[#1F2E4C]">
-                  <UserPlus className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="font-serif italic text-xl md:text-2xl text-[#1F2E4C] font-semibold mb-2 inline-flex items-center gap-1.5 group-hover:text-[#3AA5A0] transition-colors">
-                    Embrace Wellness
-                    <ArrowRight className="w-4 h-4 -translate-x-1 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
-                  </h3>
-                  <p className="text-sm text-[#3D4A66] leading-relaxed font-sans">
-                    Monthly gatherings via Zoom or in person at the Wellness Collective in Colchester — anatomy and physiology, lifestyle recommendations, and the root causes of key women&apos;s health issues.
-                  </p>
-                </div>
-              </Link>
+              <div className="flex shrink-0 w-10 h-10 rounded-full bg-[#EAE5D9] border border-[#1F2E4C]/10 items-center justify-center text-[#1F2E4C]">
+                <MapPin className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="font-serif italic text-xl md:text-2xl text-[#1F2E4C] font-semibold mb-2">
+                  In-Person &amp; Telehealth
+                </h3>
+                <p className="text-sm text-[#3D4A66] leading-relaxed font-sans">
+                  We operate as a hybrid practice, seeing patients in person on Thursdays at {CLINIC_ADDRESS}, and via telehealth throughout the week based on our online schedule.
+                </p>
+              </div>
             </motion.div>
           </div>
 
           <div className="mt-10 flex justify-center">
             <Link
-              href="/how-it-works"
+              href="/your-care-experience"
               className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#1F2E4C] hover:text-[#3AA5A0] transition-colors"
             >
               See the full process
@@ -156,7 +185,7 @@ export function HomeFeatured() {
         </div>
       </section>
 
-      {/* Fee Schedule callout */}
+      {/* Self-Pay Rates callout */}
       <section className="bg-[#FAF8F5] px-4 pt-20 pb-16 sm:px-6 sm:pt-24 lg:px-8 lg:pb-24 border-t border-[#1F2E4C]/10">
         <div className="mx-auto max-w-5xl">
           <motion.div
@@ -174,14 +203,14 @@ export function HomeFeatured() {
                 Transparent, upfront pricing
               </h2>
               <p className="text-sm sm:text-base text-[#3D4A66] leading-relaxed font-sans">
-                We are upfront about patient out-of-pocket costs. What you see on our fee schedule is what you pay — no hidden fees, no surprise billing.
+                We are upfront about patient out-of-pocket costs. What you see on our Self-Pay Rates page is what you pay. No hidden fees, no surprise billing.
               </p>
             </div>
             <Link
-              href="/fee-schedule"
+              href="/self-pay-rates"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1F2E4C] text-[#FAF8F5] px-6 py-3 text-xs font-semibold tracking-wide shadow-sm transition-all duration-300 hover:bg-[#3D4A66] hover:shadow whitespace-nowrap"
             >
-              View fee schedule
+              View Self-Pay Rates
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </motion.div>
@@ -223,6 +252,12 @@ export function HomeFeatured() {
           </div>
           <p className="mt-5 text-xs text-[#3D4A66]/80 font-sans">
             Prefer to talk to someone? Call <a href="tel:8027359779" className="underline hover:text-[#1F2E4C]">802-735-9779</a>.
+          </p>
+
+          {/* Community line */}
+          <p className="mt-12 inline-flex items-center justify-center gap-2 border-t border-[#1F2E4C]/15 pt-8 font-serif italic text-base sm:text-lg text-[#1F2E4C]">
+            <Heart className="w-4 h-4 shrink-0 text-[#3AA5A0]" aria-hidden />
+            Rooted in Local Community, No Social Media
           </p>
         </motion.div>
       </section>
