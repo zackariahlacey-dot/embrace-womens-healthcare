@@ -145,7 +145,7 @@ export const specialtyServices: SpecialtyService[] = [
     note: "Menopause visits can be done entirely by telehealth from anywhere in Vermont, or in person at our Colchester clinic on Thursdays.",
     noteLinksToRates: true,
     showOnHome: false,
-    related: ["medical-weight-loss", "sexual-and-vaginal-health", "annual-exams"],
+    related: ["weight-management", "sexual-and-vaginal-health", "annual-exams"],
   },
   {
     slug: "gynecology-care",
@@ -230,44 +230,6 @@ export const specialtyServices: SpecialtyService[] = [
     related: ["menopause-hormone-therapy", "gynecology-care", "annual-exams"],
   },
   {
-    slug: "medical-weight-loss",
-    title: "Medical Weight Loss Management",
-    teaser: "Provider-supervised weight loss built on your labs, hormones, and health history.",
-    image: "/womens-wellness-outdoor-yoga-vermont.jpg",
-    imageAlt: "Woman relaxing outdoors in a yoga stretch",
-    cardImageClass: "",
-    bannerImageClass: "object-[center_30%]",
-    headline: "Medical Weight Loss Management in Vermont",
-    seoTitle: "Medical Weight Loss in Vermont | Provider-Supervised Weight Loss by Telehealth",
-    metaDescription:
-      "Medical weight loss management for women in Vermont: provider-supervised plans built on your labs, hormones, and health history. Telehealth across Vermont or in person in Colchester.",
-    intro:
-      "Losing weight is not just about willpower, especially when hormones, thyroid function, metabolism, sleep, and stress are all in play. Medical weight loss management gives you a nurse practitioner who looks at the whole picture and builds a plan around your body, your health history, and your goals.",
-    listTitle: "What Medical Weight Loss Management Includes",
-    items: [
-      {
-        label: "A full health and hormone review",
-        text: "We start by listening, then review your history, symptoms, and medications, along with routine or targeted labs such as thyroid function, hormone levels, metabolic health, and nutrient status, when they help guide your plan.",
-      },
-      {
-        label: "A personalized, provider-supervised plan",
-        text: "Your plan is built around your biology and goals, with ongoing follow-up and adjustments from your provider, rather than a one-size-fits-all program.",
-      },
-      {
-        label: "Nutrition, lifestyle, and supplement guidance",
-        text: "Evidence-based nutrition plans, sleep, stress, and physical activity support, and practical vitamin and supplement recommendations.",
-      },
-      {
-        label: "Support through menopause and midlife changes",
-        text: "Weight and energy often shift during perimenopause and menopause. We address hormone changes together with your weight goals.",
-      },
-    ],
-    noteLabel: "Hybrid Note",
-    note: "Medical weight loss visits can be done by telehealth anywhere in Vermont, with evening hours until 7:00 PM, or in person at our Colchester clinic on Thursdays.",
-    noteLinksToRates: true,
-    related: ["weight-management", "menopause-hormone-therapy", "annual-exams"],
-  },
-  {
     slug: "weight-management",
     title: "Weight Management & Metabolic Health",
     teaser: "Evidence-based nutrition and hormone support for stubborn weight and energy crashes.",
@@ -305,7 +267,7 @@ export const specialtyServices: SpecialtyService[] = [
     note: "Weight management and metabolic health visits can be done by telehealth anywhere in Vermont, with evening hours until 7:00 PM.",
     noteLinksToRates: true,
     showOnHome: false,
-    related: ["medical-weight-loss", "menopause-hormone-therapy", "annual-exams"],
+    related: ["weight-management", "menopause-hormone-therapy", "annual-exams"],
   },
 ];
 
