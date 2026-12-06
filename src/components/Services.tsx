@@ -19,7 +19,9 @@ interface BulletService {
 const bulletServices: BulletService[] = [
   { text: "Annual Wellness Exams (clinic visits only)", href: "/services/annual-exams" },
   { text: "Telehealth or In-Person Visits" },
+  { text: "Migraine treatments", href: "/services/migraine-treatments" },
   { text: "Menopause Hormone Therapy and symptom management" },
+  { text: "Medical weight loss management", href: "/services/weight-management" },
   { text: "Family Planning" },
   { text: "Primary Care Coordination" },
   { text: "Sexual Wellness" },

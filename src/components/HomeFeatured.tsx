@@ -31,7 +31,10 @@ const specialtyCards: SpecialtyCard[] = [
     imageClass: service.cardImageClass,
     href: `/services/${service.slug}`,
   })),
-  ...clinicalFocusAreas.map((area) => ({
+  // Annual exams and migraines already lead the grid as specialty cards.
+  ...clinicalFocusAreas
+    .filter((area) => !specialtyServices.some((service) => service.slug === area.slug))
+    .map((area) => ({
     key: area.slug,
     title: area.title,
     teaser: area.headline,

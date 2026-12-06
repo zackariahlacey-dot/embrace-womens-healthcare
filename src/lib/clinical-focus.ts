@@ -9,6 +9,8 @@ export interface ClinicalFocusArea {
   slug: string;
   title: string;
   image: string;
+  /** Optional Tailwind object-position class to tune the portrait crop */
+  imageClass?: string;
   headline: string;
   solution: ReactNode;
   details: ClinicalFocusDetail[];
@@ -34,6 +36,52 @@ export const clinicalFocusAreas: ClinicalFocusArea[] = [
       {
         label: "How it fixes things",
         text: "We use tailored Hormone Replacement Therapy (HRT) protocols to replace exactly what your body is missing, addressing the root cause of your symptoms rather than just masking them.",
+      },
+    ],
+  },
+  {
+    slug: "migraine-treatments",
+    title: "Migraine Treatments",
+    image: "/migraine-headache-treatment-vermont.jpg",
+    imageClass: "object-[58%_center]",
+    headline: "Debilitating migraines or tension headaches disrupting your life?",
+    solution:
+      "Targeted, in-office relief with trigger point injections and nerve blocks, built around a personalized plan for your headache patterns and triggers.",
+    details: [
+      {
+        label: "Why it helps",
+        text: "Hormonal shifts often make migraines even harder to manage. Targeted treatments calm overactive pain pathways and release deep muscle tension.",
+      },
+      {
+        label: "What we offer",
+        text: "Occipital and peripheral nerve blocks, trigger point injections, and a comprehensive migraine evaluation covering hormonal influences and lifestyle triggers.",
+      },
+      {
+        label: "Where and when",
+        text: "Injections and nerve blocks are performed in person at our Colchester clinic on Thursdays. Consultations and follow-up care can be in clinic or by telehealth.",
+      },
+    ],
+  },
+  {
+    slug: "annual-exams",
+    title: "Annual Wellness Exams & Screenings",
+    image: "/annual-wellness-exam-womens-health-vermont.jpg",
+    imageClass: "object-[48%_center]",
+    headline: "Want a clear picture of your health before symptoms appear?",
+    solution:
+      "Proactive, preventative care and routine cancer screenings, so you can catch concerns early and plan the year ahead.",
+    details: [
+      {
+        label: "What is included",
+        text: "Pap smears and HPV testing, clinical breast exams, a physical exam, and a pelvic exam when clinically indicated, with referrals and guidance for mammograms or colonoscopies.",
+      },
+      {
+        label: "Beyond the exam",
+        text: "A review of your medications and labs, plus conversations on cycle health, perimenopause and menopause, bone health, cardiovascular risk, immunizations, and your stress, sleep, mood, and energy.",
+      },
+      {
+        label: "Where and when",
+        text: "Annual exams are scheduled in person at our Colchester clinic on Thursdays, with follow-up lab reviews available by telehealth.",
       },
     ],
   },

@@ -61,7 +61,7 @@ export default function About() {
 
           {/* Sign-off */}
           <div className="mt-8">
-            <p className="font-serif italic text-base sm:text-lg text-[#3AA5A0] leading-relaxed">
+            <p className="font-serif italic font-bold text-xl sm:text-2xl text-[#3AA5A0] leading-snug">
               Let&apos;s Embrace your strength, balance, and renewal.
             </p>
           </div>

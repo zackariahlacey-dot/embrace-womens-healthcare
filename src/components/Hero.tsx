@@ -169,7 +169,7 @@ export function Hero() {
             <motion.p
               variants={fadeUp}
               transition={{ duration: 0.6 }}
-              className="font-serif italic text-base sm:text-lg text-[#3AA5A0] leading-relaxed mb-8"
+              className="font-serif italic font-bold text-xl sm:text-2xl text-[#3AA5A0] leading-snug mb-8"
             >
               Let&apos;s embrace your strength, balance, and renewal.
               <span className="block mt-1 text-[#1F2E4C] not-italic font-sans text-sm tracking-wide">

@@ -49,7 +49,7 @@ export default function ClinicalFocusAreasPage() {
                     alt={area.title}
                     fill
                     sizes="(max-width: 768px) 100vw, 24rem"
-                    className="object-cover"
+                    className={`object-cover ${area.imageClass ?? ""}`}
                   />
                 </div>
               </div>
