@@ -66,6 +66,9 @@ const nextConfig: NextConfig = {
         destination: "/patient-info/speaking-events-and-media",
         permanent: true,
       },
+      // Migraine pages were combined into one.
+      { source: "/services/trigger-point-injections", destination: "/services/migraine-treatments", permanent: true },
+      { source: "/services/occipital-nerve-blocks", destination: "/services/migraine-treatments", permanent: true },
       // Removed pages.
       { source: "/patient-info/wellness-collective", destination: "/patient-info", permanent: true },
       { source: "/patient-info/forms", destination: "/patient-info", permanent: true },
