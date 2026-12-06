@@ -10,7 +10,7 @@ export function ContactForm() {
   return (
     <section
       id="contact"
-      className="bg-[#EAE5D9] px-4 pt-52 pb-20 sm:px-6 sm:pt-48 lg:pt-40 lg:px-8 lg:pb-28 scroll-mt-24 border-t border-[#1F2E4C]/15"
+      className="bg-[#EAE5D9] px-4 pt-40 pb-20 sm:px-6 sm:pt-44 lg:pt-36 lg:px-8 lg:pb-28 scroll-mt-24 border-t border-[#1F2E4C]/15"
     >
       <div className="mx-auto max-w-6xl">
         {/* In-person launch announcement */}

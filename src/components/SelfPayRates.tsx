@@ -78,7 +78,7 @@ export default function SelfPayRates() {
   return (
     <section
       id="self-pay-rates"
-      className="bg-[#FAF8F5] px-4 pt-52 pb-20 sm:px-6 sm:pt-48 lg:pt-40 lg:px-8 lg:pb-28 scroll-mt-20 border-t border-[#1F2E4C]/5"
+      className="bg-[#FAF8F5] px-4 pt-40 pb-20 sm:px-6 sm:pt-44 lg:pt-36 lg:px-8 lg:pb-28 scroll-mt-20 border-t border-[#1F2E4C]/5"
     >
       <div className="mx-auto max-w-6xl">
         <div className="text-center mb-12">

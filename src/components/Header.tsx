@@ -3,10 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Phone, ChevronDown, ArrowRight, Menu, X, LogIn } from "lucide-react";
-import { BOOK_NEW_PATIENT_URL, CLINIC_ADDRESS, IN_PERSON_START, PATIENT_PORTAL_URL } from "@/lib/constants";
+import { BOOK_NEW_PATIENT_URL, PATIENT_PORTAL_URL } from "@/lib/constants";
 import { SPEAKING_EVENTS_PATH } from "@/lib/speaking-events";
 
 const newPatientButtonClass =
@@ -59,29 +59,13 @@ export function Header() {
 
   const closeMobileMenu = () => setIsMobileMenuOpen(false);
 
-  // On phones the full announcement is several lines tall. Once the visitor
-  // scrolls, collapse it to the headline so the fixed header stays compact.
-  const [isScrolled, setIsScrolled] = useState(false);
-  useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 48);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   return (
     <header className="fixed top-0 left-0 right-0 z-[100]">
       {/* Announcement bar: in-person launch, phone, Book Now */}
       <div className="bg-[#1F2E4C] text-[#FAF8F5] border-b border-[#EAE5D9]/10">
         <div className="mx-auto max-w-7xl px-4 py-2 sm:px-6 md:px-8 flex flex-wrap items-center justify-between gap-x-5 gap-y-1.5 lg:flex-nowrap">
           <p className="order-1 w-full text-center text-[11px] sm:text-xs lg:text-[13px] font-bold leading-snug lg:order-2 lg:w-auto lg:flex-1">
-            <span className="text-[#8EDDD8]">
-              Now Booking In-Person Visits Starting {IN_PERSON_START}!
-            </span>
-            <span className={isScrolled ? "hidden md:inline" : "inline"}>
-              {" "}
-              Join us at our new clinic: {CLINIC_ADDRESS}. Telehealth also available with evening hours until 7:00 PM.
-            </span>
+            <span className="text-[#8EDDD8]">Starting Jan 7th,</span> join us at our new clinic in Colchester.
           </p>
 
           <a

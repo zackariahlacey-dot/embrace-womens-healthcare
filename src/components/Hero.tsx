@@ -13,7 +13,7 @@ const fadeUp = {
 
 export function Hero() {
   return (
-    <section className="relative w-full pt-48 pb-16 px-4 sm:pt-44 lg:pt-40 md:pb-24 bg-[#EAE5D9]">
+    <section className="relative w-full pt-40 pb-16 px-4 sm:pt-44 lg:pt-36 md:pb-24 bg-[#EAE5D9]">
       <div className="mx-auto max-w-6xl">
         {/* Logo title */}
         <div className="text-center mb-12 md:mb-16 flex flex-col items-center">
@@ -104,10 +104,25 @@ export function Hero() {
             <motion.p
               variants={fadeUp}
               transition={{ duration: 0.6 }}
-              className="text-sm sm:text-base text-[#3D4A66] leading-relaxed font-sans mb-6"
+              className="text-sm sm:text-base text-[#3D4A66] leading-relaxed font-sans mb-5"
             >
-              Whether you&apos;re balancing a packed schedule, living miles from the nearest clinic, or avoiding a snowy drive, our hybrid practice pairs Thursday in-clinic visits with flexible, extended telehealth hours.
+              With over 20 years as a Women&apos;s Health Nurse Practitioner and Certified Nurse Midwife, I built Embrace Women&apos;s Healthcare to offer the kind of care I&apos;d want for the women in my own life: unrushed, judgment-free, and grounded in evidence.
             </motion.p>
+            <motion.p
+              variants={fadeUp}
+              transition={{ duration: 0.6 }}
+              className="text-sm sm:text-base text-[#3D4A66] leading-relaxed font-sans mb-4"
+            >
+              I focus on midlife transition, hormone therapy, sexual wellness, and the everyday women&apos;s-health concerns that deserve more time than a 15-minute slot allows.
+            </motion.p>
+            <motion.div variants={fadeUp} transition={{ duration: 0.6 }} className="mb-6">
+              <Link
+                href="/about"
+                className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#3AA5A0] hover:text-[#1F2E4C] transition-colors"
+              >
+                More About Bethany
+              </Link>
+            </motion.div>
 
             {/* At-a-glance: clinic space + after-hours telehealth */}
             <motion.ul
@@ -142,6 +157,14 @@ export function Hero() {
                 </span>
               </li>
             </motion.ul>
+
+            <motion.p
+              variants={fadeUp}
+              transition={{ duration: 0.6 }}
+              className="text-sm sm:text-base text-[#3D4A66] leading-relaxed font-sans mb-6"
+            >
+              Whether you&apos;re balancing a packed schedule, living miles from the nearest clinic, or avoiding a snowy drive, our hybrid practice pairs Thursday in-clinic visits with flexible, extended telehealth hours.
+            </motion.p>
 
             <motion.p
               variants={fadeUp}
@@ -182,13 +205,6 @@ export function Hero() {
               transition={{ duration: 0.6 }}
               className="mt-4 flex flex-wrap items-center justify-center md:justify-start gap-4 text-xs sm:text-sm text-[#3D4A66]"
             >
-              <Link
-                href="/about"
-                className="font-semibold uppercase tracking-wider text-[#3AA5A0] hover:text-[#1F2E4C] transition-colors"
-              >
-                More About Bethany
-              </Link>
-              <span className="hidden sm:inline text-[#1F2E4C]/30">·</span>
               <Link
                 href="/services"
                 className="font-semibold uppercase tracking-wider text-[#3AA5A0] hover:text-[#1F2E4C] transition-colors"
