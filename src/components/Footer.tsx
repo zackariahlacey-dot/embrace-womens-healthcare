@@ -92,6 +92,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/locations" className="hover:text-[#3AA5A0] transition-colors">
+                  Areas We Serve
+                </Link>
+              </li>
+              <li>
                 <Link href="/contact" className="hover:text-[#3AA5A0] transition-colors">
                   Contact
                 </Link>

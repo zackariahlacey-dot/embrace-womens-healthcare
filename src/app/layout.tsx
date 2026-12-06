@@ -3,15 +3,18 @@ import { ScrollProgress } from "@/components/ScrollProgress";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { MotionProvider } from "@/components/MotionProvider";
+import { JsonLd } from "@/components/JsonLd";
+import { practiceSchema } from "@/lib/seo";
+import { SITE_URL } from "@/lib/constants";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Embrace Women's Healthcare | Women's Health Nurse Practitioner Vermont",
+    default: "Women's Health Nurse Practitioner in Colchester, VT | Embrace Women's Healthcare",
     template: "%s | Embrace Women's Healthcare",
   },
   description:
-    "Compassionate, woman-centered care in Colchester, VT & via Telehealth. Specializing in Hormone Therapy, Vaginal Health, and Nutritional Support. Led by Bethany, an experienced Women's Health Nurse Practitioner (WHNP-BC).",
+    "Women's health nurse practitioner in Colchester, VT: gynecology and breast exams, menopause and hormone therapy, sexual and vaginal health, weight management, and migraine injections. In-person Thursdays and telehealth across Vermont.",
   keywords: [
     "Women's Health Vermont",
     "Telehealth VT",
@@ -22,9 +25,9 @@ export const metadata: Metadata = {
   authors: [{ name: "Embrace Women's Healthcare" }],
   creator: "Embrace Women's Healthcare",
   openGraph: {
-    title: "Embrace Women's Healthcare | Women's Health Nurse Practitioner Vermont",
+    title: "Women's Health Nurse Practitioner in Colchester, VT | Embrace Women's Healthcare",
     description:
-      "Compassionate, woman-centered care in Colchester, VT & via Telehealth. Specializing in Hormone Therapy, Vaginal Health, and Nutritional Support. Led by Bethany, an experienced Women's Health Nurse Practitioner (WHNP-BC).",
+      "Women's health nurse practitioner in Colchester, VT: gynecology and breast exams, menopause and hormone therapy, sexual and vaginal health, weight management, and migraine injections. In-person Thursdays and telehealth across Vermont.",
     type: "website",
     images: [
       {
@@ -38,13 +41,11 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     images: ["/api/og"],
-    title: "Embrace Women's Healthcare | Women's Health Nurse Practitioner Vermont",
+    title: "Women's Health Nurse Practitioner in Colchester, VT | Embrace Women's Healthcare",
     description:
-      "Compassionate, woman-centered care in Colchester, VT & via Telehealth. Specializing in Hormone Therapy, Vaginal Health, and Nutritional Support.",
+      "Women's health nurse practitioner in Colchester, VT: gynecology and breast exams, menopause and hormone therapy, sexual and vaginal health, weight management, and migraine injections. In-person Thursdays and telehealth across Vermont.",
   },
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://embracewomenshealthcare.com"
-  ),
+  metadataBase: new URL(SITE_URL),
   robots: {
     index: true,
     follow: true,
@@ -69,6 +70,7 @@ export default function RootLayout({
       <body
         className="font-sans antialiased no-scrollbar bg-[#EAE5D9]"
       >
+        <JsonLd data={practiceSchema()} />
         <MotionProvider>
           <ScrollProgress />
           <Header />

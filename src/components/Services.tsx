@@ -6,6 +6,7 @@ import { Check, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 
 import { clinicalFocusAreas } from "@/lib/clinical-focus";
+import { specialtyServices } from "@/lib/specialty-services";
 
 interface BulletService {
   text?: string;
@@ -118,6 +119,28 @@ export default function Services() {
               />
             </div>
           </div>
+        </div>
+
+        {/* Explore by topic: links to every service detail page */}
+        <div className="mx-auto mb-20 max-w-5xl">
+          <h3 className="text-center font-serif italic text-2xl md:text-3xl text-[#1F2E4C] mb-6">
+            Explore our care
+          </h3>
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {specialtyServices.map((service) => (
+              <li key={service.slug}>
+                <Link
+                  href={`/services/${service.slug}`}
+                  className="group flex h-full flex-col rounded-2xl border border-[#1F2E4C]/10 bg-[#FAF8F5] p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
+                >
+                  <span className="font-serif text-base font-semibold text-[#1F2E4C] group-hover:text-[#3AA5A0] transition-colors">
+                    {service.title}
+                  </span>
+                  <span className="mt-1 text-xs text-[#3D4A66] leading-relaxed">{service.teaser}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* Clinical Focus Areas: link out to dedicated page */}

@@ -4,7 +4,10 @@ import { Phone, ClipboardList, Shield, ArrowRight } from "lucide-react";
 import { JotFormEmbed } from "@/components/JotFormEmbed";
 
 export const metadata: Metadata = {
-  title: "New Patients",
+  title: { absolute: "New Patients | Book a Women's Health Visit in Colchester, VT or by Telehealth" },
+  description:
+    "New patients are welcome. Book an in-person visit at our Colchester, VT clinic on Thursdays or a telehealth visit anywhere in Vermont. Call 802-735-9779 or use our secure request form.",
+  alternates: { canonical: "/new-patients" },
 };
 
 export default function NewPatientsPage() {

@@ -36,6 +36,10 @@ export const CLINIC_MAPS_URL =
   "https://www.google.com/maps/search/?api=1&query=302+Mountain+View+Drive+Suite+102+Colchester+VT+05446";
 export const IN_PERSON_START = "January 7";
 
+export const SITE_URL = "https://www.embracewomenshealthcare.com";
+export const BUSINESS_NAME = "Embrace Women's Healthcare";
+export const BUSINESS_PHONE = "+1-802-735-9779";
+
 /**
  * Office hours. Shown in the footer and on the Contact page.
  */

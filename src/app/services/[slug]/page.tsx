@@ -4,8 +4,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 
-import { BOOK_NEW_PATIENT_URL } from "@/lib/constants";
+import { JsonLd } from "@/components/JsonLd";
+import { BOOK_NEW_PATIENT_URL, SITE_URL } from "@/lib/constants";
+import { breadcrumbSchema, practiceRef } from "@/lib/seo";
 import { getSpecialtyService, specialtyServices } from "@/lib/specialty-services";
+import { towns } from "@/lib/towns";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -22,9 +25,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const service = getSpecialtyService(slug);
   if (!service) return {};
+  const title = service.seoTitle ?? service.headline;
   return {
-    title: service.headline,
+    title: { absolute: title },
     description: service.metaDescription,
+    alternates: { canonical: `/services/${service.slug}` },
+    openGraph: {
+      title,
+      description: service.metaDescription,
+      type: "article",
+      url: `/services/${service.slug}`,
+    },
   };
 }
 
@@ -33,8 +44,31 @@ export default async function SpecialtyServicePage({ params }: PageProps) {
   const service = getSpecialtyService(slug);
   if (!service) notFound();
 
+  const related = (service.related ?? [])
+    .map((relatedSlug) => getSpecialtyService(relatedSlug))
+    .filter((item): item is NonNullable<typeof item> => Boolean(item));
+
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "MedicalWebPage",
+    name: service.headline,
+    url: `${SITE_URL}/services/${service.slug}`,
+    description: service.metaDescription,
+    about: { "@type": "MedicalProcedure", name: service.title },
+    provider: practiceRef,
+    audience: { "@type": "PeopleAudience", audienceType: "Women" },
+  };
+
   return (
-    <section className="bg-[#FAF8F5] px-4 pt-40 pb-20 sm:px-6 sm:pt-44 lg:pt-36 lg:px-8 lg:pb-28 border-t border-[#1F2E4C]/5">
+    <section className="bg-[#FAF8F5] px-4 pt-40 pb-20 sm:px-6 sm:pt-44 lg:px-8 lg:pt-36 lg:pb-28 border-t border-[#1F2E4C]/5">
+      <JsonLd data={serviceSchema} />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Services", path: "/services" },
+          { name: service.title, path: `/services/${service.slug}` },
+        ])}
+      />
       <div className="mx-auto max-w-4xl">
         <Link
           href="/services"
@@ -136,6 +170,57 @@ export default async function SpecialtyServicePage({ params }: PageProps) {
           >
             Ask a Question
           </Link>
+        </div>
+
+        {related.length > 0 && (
+          <div className="mt-16">
+            <h2 className="font-serif italic text-xl sm:text-2xl text-[#1F2E4C] mb-4">
+              Related care
+            </h2>
+            <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              {related.map((item) => (
+                <li key={item.slug}>
+                  <Link
+                    href={`/services/${item.slug}`}
+                    className="group flex h-full flex-col rounded-2xl border border-[#1F2E4C]/10 bg-white p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
+                  >
+                    <span className="font-serif text-base font-semibold text-[#1F2E4C] group-hover:text-[#3AA5A0] transition-colors">
+                      {item.title}
+                    </span>
+                    <span className="mt-1 text-xs text-[#3D4A66] leading-relaxed">{item.teaser}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <div className="mt-12 rounded-2xl bg-[#EAE5D9]/50 border border-[#1F2E4C]/10 p-5">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#3AA5A0] mb-2">
+            Serving Vermont patients
+          </p>
+          <p className="text-sm text-[#3D4A66] leading-relaxed">
+            In person in Colchester, and by telehealth across Vermont, including{" "}
+            {towns.slice(0, 8).map((town, i) => (
+              <span key={town.slug}>
+                <Link
+                  href={`/locations/${town.slug}`}
+                  className="font-semibold text-[#1F2E4C] underline decoration-[#3AA5A0]/50 underline-offset-4 hover:decoration-[#3AA5A0]"
+                >
+                  {town.name}
+                </Link>
+                {i < 7 ? ", " : ""}
+              </span>
+            ))}
+            , and{" "}
+            <Link
+              href="/locations"
+              className="font-semibold text-[#1F2E4C] underline decoration-[#3AA5A0]/50 underline-offset-4 hover:decoration-[#3AA5A0]"
+            >
+              more towns
+            </Link>
+            .
+          </p>
         </div>
       </div>
     </section>

@@ -7,6 +7,7 @@ import { ArrowRight, Calendar, Heart, MapPin, UserPlus, HeartHandshake, LogIn } 
 
 import { clinicalFocusAreas } from "@/lib/clinical-focus";
 import { specialtyServices } from "@/lib/specialty-services";
+import { towns } from "@/lib/towns";
 import { CLINIC_ADDRESS, PATIENT_PORTAL_URL } from "@/lib/constants";
 
 interface SpecialtyCard {
@@ -21,7 +22,7 @@ interface SpecialtyCard {
 
 // New services lead the grid; the clinical focus areas follow.
 const specialtyCards: SpecialtyCard[] = [
-  ...specialtyServices.map((service) => ({
+  ...specialtyServices.filter((service) => service.showOnHome !== false).map((service) => ({
     key: service.slug,
     title: service.title,
     teaser: service.teaser,
@@ -214,6 +215,30 @@ export function HomeFeatured() {
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </motion.div>
+        </div>
+      </section>
+
+      {/* Serving Vermont: internal links to town pages */}
+      <section className="bg-[#FAF8F5] px-4 py-16 sm:px-6 lg:px-8 border-t border-[#1F2E4C]/10">
+        <div className="mx-auto max-w-4xl text-center">
+          <h2 className="font-serif italic text-2xl sm:text-3xl text-[#1F2E4C] mb-3">
+            Serving Colchester, Burlington, and across Vermont
+          </h2>
+          <p className="text-sm sm:text-base text-[#3D4A66] leading-relaxed mb-6">
+            In-person visits in Colchester on Thursdays, and telehealth for patients anywhere in Vermont.
+          </p>
+          <ul className="flex flex-wrap justify-center gap-2">
+            {towns.map((town) => (
+              <li key={town.slug}>
+                <Link
+                  href={`/locations/${town.slug}`}
+                  className="inline-block rounded-full border border-[#1F2E4C]/15 bg-white px-4 py-2 text-xs font-semibold text-[#1F2E4C] shadow-sm transition-colors hover:border-[#3AA5A0] hover:text-[#3AA5A0]"
+                >
+                  {town.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
