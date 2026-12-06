@@ -217,7 +217,7 @@ export const specialtyServices: SpecialtyService[] = [
     note: "Menopause visits can be done entirely by telehealth from anywhere in Vermont, or in person at our Colchester clinic on Thursdays.",
     noteLinksToRates: true,
     showOnHome: false,
-    related: ["weight-management", "sexual-and-vaginal-health", "annual-exams"],
+    related: ["medical-weight-loss", "sexual-and-vaginal-health", "annual-exams"],
   },
   {
     slug: "gynecology-care",

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     template: "%s | Embrace Women's Healthcare",
   },
   description:
-    "Women's health nurse practitioner in Colchester, VT: gynecology and breast exams, menopause and hormone therapy, sexual and vaginal health, weight management, and migraine injections. In-person Thursdays and telehealth across Vermont.",
+    "Women's health nurse practitioner in Colchester, VT: gynecology and breast exams, menopause and hormone therapy, sexual and vaginal health, medical weight loss, and migraine injections. In-person Thursdays and telehealth across Vermont.",
   keywords: [
     "Women's Health Vermont",
     "Telehealth VT",

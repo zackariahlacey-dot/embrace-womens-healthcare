@@ -21,7 +21,7 @@ export function practiceSchema() {
     image: `${SITE_URL}/bethany-cook-nurse-practitioner-vermont.jpg`,
     telephone: BUSINESS_PHONE,
     description:
-      "Women's health nurse practitioner practice in Colchester, VT offering gynecology care, annual exams and breast exams, menopause and hormone therapy, sexual and vaginal health, weight management, and migraine treatment with trigger point injections and nerve blocks. In-person on Thursdays and telehealth across Vermont.",
+      "Women's health nurse practitioner practice in Colchester, VT offering gynecology care, annual exams and breast exams, menopause and hormone therapy, sexual and vaginal health, medical weight loss, and migraine treatment with trigger point injections and nerve blocks. In-person on Thursdays and telehealth across Vermont.",
     medicalSpecialty: ["Gynecologic", "PrimaryCare"],
     address: {
       "@type": "PostalAddress",
@@ -49,6 +49,7 @@ export function practiceSchema() {
       { "@type": "MedicalProcedure", name: "Clinical breast exam" },
       { "@type": "MedicalProcedure", name: "Cervical cancer screening (Pap smear and HPV testing)" },
       { "@type": "MedicalTherapy", name: "Menopause hormone replacement therapy" },
+      { "@type": "MedicalTherapy", name: "Medical weight loss management" },
     ],
     employee: {
       "@type": "Person",

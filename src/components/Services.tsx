@@ -21,7 +21,7 @@ const bulletServices: BulletService[] = [
   { text: "Telehealth or In-Person Visits" },
   { text: "Migraine treatments", href: "/services/migraine-treatments" },
   { text: "Menopause Hormone Therapy and symptom management" },
-  { text: "Medical weight loss management", href: "/services/weight-management" },
+  { text: "Medical weight loss management", href: "/services/medical-weight-loss" },
   { text: "Family Planning" },
   { text: "Primary Care Coordination" },
   { text: "Sexual Wellness" },
