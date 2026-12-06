@@ -377,7 +377,7 @@ export const specialtyServices: SpecialtyService[] = [
     note: "Weight management and metabolic health visits can be done by telehealth anywhere in Vermont, with evening hours until 7:00 PM.",
     noteLinksToRates: true,
     showOnHome: false,
-    related: ["menopause-hormone-therapy", "annual-exams", "gynecology-care"],
+    related: ["medical-weight-loss", "menopause-hormone-therapy", "annual-exams"],
   },
 ];
 
