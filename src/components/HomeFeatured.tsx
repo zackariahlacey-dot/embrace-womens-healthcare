@@ -283,8 +283,8 @@ export function HomeFeatured() {
           </p>
 
           {/* Community line */}
-          <p className="mt-12 inline-flex items-center justify-center gap-2 border-t border-[#1F2E4C]/15 pt-8 font-serif italic text-base sm:text-lg text-[#1F2E4C]">
-            <Heart className="w-4 h-4 shrink-0 text-[#3AA5A0]" aria-hidden />
+          <p className="mt-12 inline-flex items-center justify-center gap-3 border-t border-[#1F2E4C]/15 pt-8 text-center font-serif italic font-semibold text-2xl sm:text-3xl text-[#1F2E4C]">
+            <Heart className="w-6 h-6 sm:w-7 sm:h-7 shrink-0 text-[#3AA5A0]" aria-hidden />
             Rooted in Local Community, No Social Media
           </p>
         </motion.div>
