@@ -14,17 +14,16 @@ interface VisitPrice {
   detail?: string;
 }
 
+// Cards read left to right, top to bottom: New Patient Initial Visit first
+// (top left), then the rest from highest price to lowest.
 const telehealthVisits: VisitPrice[] = [
-  { title: "Established Patient Acute Visit", duration: "15-min visit", price: "$79.20" },
-  { title: "New Patient Acute Visit", duration: "30-min visit", price: "$97.20" },
-  { title: "Established Patient Follow-up Visit", duration: "30-min visit", price: "$112.80" },
   { title: "New Patient Initial Visit", duration: "45-min visit", price: "$146.80" },
+  { title: "Established Patient Follow-up Visit", duration: "30-min visit", price: "$112.80" },
+  { title: "New Patient Acute Visit", duration: "30-min visit", price: "$97.20" },
+  { title: "Established Patient Acute Visit", duration: "15-min visit", price: "$79.20" },
 ];
 
 const inPersonVisits: VisitPrice[] = [
-  { title: "Established Patient Acute Visit", duration: "15-min visit", price: "$110.00" },
-  { title: "New Patient Acute Visit", duration: "30-min visit", price: "$130.00" },
-  { title: "Established Patient Follow-up Visit", duration: "30-min visit", price: "$145.00" },
   { title: "New Patient Initial Visit", duration: "45-min visit", price: "$180.00" },
   { title: "Annual Wellness Exam", duration: "45-min visit", price: "$235.00" },
   {
@@ -33,6 +32,9 @@ const inPersonVisits: VisitPrice[] = [
     detail: "(Established, pre-evaluated patients)",
     price: "$200.00",
   },
+  { title: "Established Patient Follow-up Visit", duration: "30-min visit", price: "$145.00" },
+  { title: "New Patient Acute Visit", duration: "30-min visit", price: "$130.00" },
+  { title: "Established Patient Acute Visit", duration: "15-min visit", price: "$110.00" },
 ];
 
 const superbillGuideHref = "/patient-info/patient-resources/how-to-submit-a-superbill";
@@ -186,7 +188,7 @@ function RateSection({ title, tag, visits }: { title: string; tag: string; visit
         <h2 className="font-serif italic text-xl md:text-2xl text-[#1F2E4C] font-semibold">
           {title}
         </h2>
-        <span className="text-[10px] font-semibold uppercase tracking-wider text-[#3AA5A0]">
+        <span className="text-sm sm:text-base font-bold uppercase tracking-wider text-[#3AA5A0]">
           {tag}
         </span>
       </div>
