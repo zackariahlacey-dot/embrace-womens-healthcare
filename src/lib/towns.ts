@@ -23,7 +23,7 @@ export const towns: Town[] = [
     area: "Chittenden County",
     driveMinutes: 0,
     blurb:
-      "Our clinic is right here in Colchester at 302 Mountain View Drive, Suite 102. If you live or work in Colchester, you can see Bethany in person on Thursdays without leaving town, and book telehealth on Tuesdays, Fridays, and Saturdays when a video visit fits your day better.",
+      "Our clinic is right here in Colchester at 302 Mountain View Drive, Suite 102B. If you live or work in Colchester, you can see Bethany in person on Thursdays without leaving town, and book telehealth on Tuesdays, Fridays, and Saturdays when a video visit fits your day better.",
     nearby: ["winooski", "essex-junction", "milton", "south-burlington"],
   },
   {

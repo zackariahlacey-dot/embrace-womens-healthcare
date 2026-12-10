@@ -29,11 +29,11 @@ export const JOTFORM_ID = "262056886342059";
  * Colchester clinic. In-person visits are held here on Thursdays,
  * starting January 7.
  */
-export const CLINIC_STREET = "302 Mountain View Drive, Suite 102";
+export const CLINIC_STREET = "302 Mountain View Drive, Suite 102B";
 export const CLINIC_CITY = "Colchester, VT 05446";
 export const CLINIC_ADDRESS = `${CLINIC_STREET}, ${CLINIC_CITY}`;
 export const CLINIC_MAPS_URL =
-  "https://www.google.com/maps/search/?api=1&query=302+Mountain+View+Drive+Suite+102+Colchester+VT+05446";
+  "https://www.google.com/maps/search/?api=1&query=302+Mountain+View+Drive+Suite+102B+Colchester+VT+05446";
 export const IN_PERSON_START = "January 7";
 
 export const SITE_URL = "https://www.embracewomenshealthcare.com";
